@@ -1,0 +1,16 @@
+{
+  "ships": {
+    "sloop":   { "glb": "assets/ships/pack/shipAsion_4.glb",  "sink": 2.2, "flip": true },
+    "brig":    { "glb": "assets/ships/pack/shipPirate_2.glb", "sink": 2.2, "flip": true },
+    "player":  { "glb": "assets/ships/pack/shipPirate_1.glb", "sink": 2.2, "flip": true },
+    "galleon": { "glb": "assets/ships/pack/ship_1.glb",       "sink": 2.2, "flip": true }
+  },
+  "images": {
+    "grom": "assets/portraits/grom.png",
+    "esmi": "assets/portraits/esmi.png",
+    "joe": "assets/portraits/joe.png"
+  },
+  "ports": {
+    "portroyal": { "raster": true }
+  }
+}

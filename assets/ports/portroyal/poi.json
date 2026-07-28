@@ -1,0 +1,9 @@
+{
+  "pois": [
+    { "id": "tavern", "x": 68, "y": 55 },
+    { "id": "governor", "x": 69, "y": 34 },
+    { "id": "market", "x": 57, "y": 61 },
+    { "id": "shipyard", "x": 82, "y": 58 },
+    { "id": "sail", "x": 15, "y": 58 }
+  ]
+}
