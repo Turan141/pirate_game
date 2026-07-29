@@ -2,7 +2,7 @@
 // Водоворот тянет корабль по спирали, небо темнеет, дождь, молнии.
 // Навигация в такой зоне — скилл: без штурмана тяга сильнее (задел на экипаж).
 import * as THREE from 'three';
-import { clamp } from './core.js';
+import { clamp, bus } from './core.js';
 
 const WHIRL_VERT = /* glsl */`
 varying vec2 vUv;
@@ -79,6 +79,7 @@ export class Anomaly {
     this.rain.visible = v;
     this.sky.setStorm(v ? 1 : 0);
     this.water.setStorm(v ? 1 : 0);
+    bus.emit('anomaly', v);
   }
 
   update(dt, t, player) {
@@ -116,6 +117,7 @@ export class Anomaly {
       this.lightningTimer = 2 + Math.random() * 4;
       this.ui.lightningFlash();
       this.sky.sun.intensity = 8;
+      bus.emit('lightning');
     }
     if (this.sky.sun.intensity > 2.4) {
       this.sky.sun.intensity = Math.max(0.8, this.sky.sun.intensity - dt * 30);

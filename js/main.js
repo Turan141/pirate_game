@@ -20,6 +20,7 @@ import { applyUpgrades } from './upgrades.js';
 import { ShipyardPanel } from './shipyard.js';
 import { Market, MarketPanel } from './market.js';
 import { HunterDirector } from './hunters.js';
+import { Sound } from './sound.js';
 
 // --- рендерер ---
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -289,6 +290,7 @@ document.getElementById('relicDrop').addEventListener('click', () => ui.showReli
 const game = { player, enemy, combat, ui, states, anomaly, sky, water, camera, gameState, market, hunters, leadMarker, pending: [] };
 const scenario = applyScenario(location.search, game);
 window.__game = game;
+Sound.init({ player }); // звук: разблокировка первым тапом, мьют — клавиша M
 
 // верфь + рынок + автосейвы
 new ShipyardPanel(game, ui);

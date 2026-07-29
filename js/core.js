@@ -11,7 +11,7 @@ export const CONFIG = {
   ship: {
     maxSpeed: 14, turnRate: 0.55, accel: 3.2,
     broadsideRange: 62, ballSpeed: 30, ballGravity: 14,
-    gunCount: 5, reloadTime: 2.6,
+    gunCount: 5, reloadTime: 3.2,
   },
   sea: { size: 1600, segs: 150 },
   world: { islandCount: 6, radius: 520 },

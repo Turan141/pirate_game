@@ -180,6 +180,20 @@
   #boardingLog{position:absolute;left:14px;bottom:200px;width:250px;max-height:130px;overflow:hidden;
     padding:9px 11px;font-size:11px;line-height:1.55;color:var(--parchment-dim)}
   #boardingLog b{color:var(--parchment)}
+  /* ===== Дуэль капитанов ===== */
+  #duelUI{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,6,4,0.55)}
+  #duelArena{width:min(420px,92vw);padding:18px 20px;text-align:center;pointer-events:auto}
+  #duelFoe{font-size:15px;letter-spacing:1px;color:var(--parchment);margin-bottom:10px}
+  #duelBar{height:14px;border:1px solid var(--gold);border-radius:7px;overflow:hidden;margin-bottom:10px}
+  #duelFill{height:100%;background:#c74a3a;transform-origin:left;transform:scaleX(0)}
+  #duelMsg{min-height:34px;font-size:13px;color:var(--parchment);margin-bottom:8px}
+  #duelHP{display:flex;justify-content:space-between;font-size:12px;color:var(--parchment-dim);margin-bottom:12px}
+  #duelHP b{color:var(--gold)}
+  .duelBtns{display:flex;gap:8px}
+  .duelBtns button{flex:1;padding:14px 4px;background:linear-gradient(180deg,#3a2a17,#241708);
+    border:1px solid var(--gold);color:var(--gold);border-radius:8px;font-family:inherit;
+    font-size:13px;letter-spacing:1px;cursor:pointer}
   #enemyCaptain{position:absolute;top:60px;right:14px;width:150px;padding:9px;text-align:center}
   #enemyCaptain svg,#enemyCaptain img{width:56px;height:60px;border-radius:6px;border:1px solid var(--panel-line);background:#33141a;object-fit:cover}
   #enemyCaptain .on{font-size:12px;margin-top:4px;color:#f0c9c0}
@@ -265,11 +279,25 @@
 <div id="boardingUI" class="hidden">
   <div id="enemyCaptain" class="panel"></div>
   <div class="actions">
-    <button class="actBtn" id="actAttack">Атака экипажем<small>бой команд, решают офицеры</small></button>
+    <button class="actBtn" id="actAttack">Общий натиск<small>все группы — вперёд</small></button>
     <button class="actBtn" id="actDuel">Вызвать на дуэль<small>капитан против капитана</small></button>
     <button class="actBtn" id="actRetreat">Отступить<small>рубить канаты, отойти</small></button>
   </div>
   <div id="boardingLog" class="panel"></div>
+  <!-- Дуэль капитанов: тайминг-оверлей -->
+  <div id="duelUI" class="hidden">
+    <div id="duelArena" class="panel">
+      <div id="duelFoe">Капитан Слейд</div>
+      <div id="duelBar"><div id="duelFill"></div></div>
+      <div id="duelMsg"></div>
+      <div id="duelHP"><span>Вы <b id="duelHpP">100</b></span><span>Слейд <b id="duelHpE">100</b></span></div>
+      <div class="duelBtns">
+        <button id="duelAttack">ВЫПАД</button>
+        <button id="duelParry">ПАРИРОВАНИЕ</button>
+        <button id="duelFeint">ФИНТ</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="relicCard" class="panel hidden">

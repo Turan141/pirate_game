@@ -26,6 +26,11 @@
 //   manifest.json: { "images": { "grom": "assets/portraits/grom.png", ... } }
 //   UI спрашивает Assets.imageURL(id): есть запись — <img>, нет — SVG-фолбэк.
 //   Зарезервированные id: grom, esmi, joe, slade, poster, relic_<name>.
+//
+//   КОНТРАКТ АУДИО (музыка/SFX):
+//   manifest.json: { "audio": { "music_sea": "assets/audio/music_sea.mp3", ... } }
+//   js/sound.js спрашивает Assets.audioURL(id): файл на месте — играет трек,
+//   нет — процедурный фолбэк. Генерация: tools/generate_audio.py (ElevenLabs).
 import * as THREE from 'three';
 import { buildPrimitiveShip } from './views/primitiveShip.js';
 import { wrapGlbShip } from './views/glbShip.js';
@@ -78,6 +83,11 @@ export const Assets = {
   // URL картинки из манифеста (портреты/иконки) или null → UI берёт SVG-фолбэк
   imageURL(id) {
     return (registry.manifest.images || {})[id] || null;
+  },
+
+  // URL аудио из манифеста (музыка/SFX) или null → sound.js берёт процедурный фолбэк
+  audioURL(id) {
+    return (registry.manifest.audio || {})[id] || null;
   },
 
   // Панорама порта: raster-режим, если в манифесте помечено и слои на месте

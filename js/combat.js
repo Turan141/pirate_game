@@ -9,9 +9,9 @@ const BALL_R = 0.28;
 // Типы снарядов — тактика трёх полос: ядро грызёт корпус,
 // книппель рвёт паруса (обездвижить → абордаж), картечь косит команду.
 export const AMMO = {
-  ball:  { label: 'ЯДРО',     icon: '●', dmg: { hull: [7, 13], sails: [0, 0],  crew: [0, 0]  }, ballsPerGun: 1, spread: 0,   scale: 1 },
-  chain: { label: 'КНИППЕЛЬ', icon: '⛓', dmg: { hull: [1, 3],  sails: [8, 14], crew: [0, 0]  }, ballsPerGun: 1, spread: 0,   scale: 0.85 },
-  grape: { label: 'КАРТЕЧЬ',  icon: '⁂', dmg: { hull: [0, 1],  sails: [1, 3],  crew: [6, 11] }, ballsPerGun: 3, spread: 2.4, scale: 0.55 },
+  ball:  { label: 'ЯДРО',     icon: '●', dmg: { hull: [2, 5],  sails: [0, 0],  crew: [0, 0]  }, ballsPerGun: 1, spread: 0,   scale: 1 },
+  chain: { label: 'КНИППЕЛЬ', icon: '⛓', dmg: { hull: [1, 2],  sails: [4, 8],  crew: [0, 0]  }, ballsPerGun: 1, spread: 0,   scale: 0.85 },
+  grape: { label: 'КАРТЕЧЬ',  icon: '⁂', dmg: { hull: [0, 1],  sails: [1, 2],  crew: [3, 6]  }, ballsPerGun: 3, spread: 2.4, scale: 0.55 },
 };
 const roll = ([a, b]) => a + Math.random() * (b - a);
 
@@ -84,6 +84,7 @@ export class Combat {
   }
 
   splash(pos) {
+    bus.emit('splash', { pos });
     const m = new THREE.Mesh(this.ringGeo, new THREE.MeshBasicMaterial({
       color: 0xeaf6f4, transparent: true, opacity: 0.85, depthWrite: false,
     }));

@@ -10,10 +10,10 @@ import { CONFIG, bus, clamp, lerpAngle } from './core.js';
 // Шлюп — быстрая добыча, бриг — равный бой, галеон Дозорных — босс-давилка.
 // hunter — фрегат Дозора: спавнится директором при большой награде, агрится сразу.
 export const ENEMY_CLASSES = {
-  sloop:   { classId: 'sloop',   name: 'Шлюп «Чайка»',        cls: 'класс I',   maxHull: 55,  speedMul: 1.18, aim: 0.55, aggro: 110, bounty: 600,  hullColor: 0x4a3c2a, sailColor: 0xd8c9a8 },
-  brig:    { classId: 'brig',    name: 'Бриг «Алая Месть»',   cls: 'класс II',  maxHull: 100, speedMul: 1.0,  aim: 0.75, aggro: 130, bounty: 1600, hullColor: 0x3a3230, sailColor: 0x8e2f32 },
-  galleon: { classId: 'galleon', name: 'Галеон «Гром Дозора»', cls: 'класс III', maxHull: 190, speedMul: 0.78, aim: 0.85, aggro: 150, bounty: 4000, hullColor: 0x2a3440, sailColor: 0x5a6478 },
-  hunter:  { classId: 'galleon', name: 'Фрегат «Неминуемый»', cls: 'ДОЗОР',     maxHull: 240, speedMul: 0.92, aim: 0.95, aggro: 1e9, bounty: 6000, hullColor: 0x2a3440, sailColor: 0xe8e4da },
+  sloop:   { classId: 'sloop',   name: 'Шлюп «Чайка»',        cls: 'класс I',   maxHull: 90,  dmgMul: 0.7, speedMul: 1.18, aim: 0.55, aggro: 110, bounty: 600,  hullColor: 0x4a3c2a, sailColor: 0xd8c9a8 },
+  brig:    { classId: 'brig',    name: 'Бриг «Алая Месть»',   cls: 'класс II',  maxHull: 230, dmgMul: 0.75, speedMul: 1.0,  aim: 0.75, aggro: 130, bounty: 1600, hullColor: 0x3a3230, sailColor: 0x8e2f32 },
+  galleon: { classId: 'galleon', name: 'Галеон «Гром Дозора»', cls: 'класс III', maxHull: 440, dmgMul: 1.25, speedMul: 0.78, aim: 0.9, aggro: 150, bounty: 4000, hullColor: 0x2a3440, sailColor: 0x5a6478 },
+  hunter:  { classId: 'galleon', name: 'Фрегат «Неминуемый»', cls: 'ДОЗОР',     maxHull: 500, dmgMul: 1.15, speedMul: 0.92, aim: 0.95, aggro: 1e9, bounty: 6000, hullColor: 0x2a3440, sailColor: 0xe8e4da },
 };
 
 export class EnemyShip extends Ship {
@@ -39,6 +39,7 @@ export class EnemyShip extends Ship {
     this.patrolCenter = this.position.clone();
     this.patrolAngle = Math.random() * Math.PI * 2;
     this.aimSkill = opts.aimSkill ?? cls.aim;
+    this.dmgMul = cls.dmgMul ?? 1; // сила залпа по классу (combat.js читает owner.dmgMul)
   }
 
   updateAI(dt, t, player, combat) {
@@ -152,6 +153,7 @@ export class EnemyShip extends Ship {
     this.aiState = 'patrol';
     this.aggroRange = cls.aggro;
     this.aimSkill = cls.aim;
+    this.dmgMul = cls.dmgMul ?? 1;
     this.reload = 3;
     this.patrolCenter = position.clone();
     this.patrolAngle = Math.random() * Math.PI * 2;
